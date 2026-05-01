@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Jessa 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(to bottom right, #ffd6e8, #ffeaf4);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* 💌 ENVELOPE (VISIBLE ON LOAD NOW) */
+#envelopeScreen {
+    position: fixed;
+    inset: 0;
+    display: flex; /* ✅ FIXED: was hidden before */
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    width: 230px;
+    height: 160px;
+    position: relative;
+    cursor: pointer;
+}
+
+.base {
+    width: 100%;
+    height: 100%;
+    background: #e63946;
+    position: absolute;
+    border-radius: 6px;
+}
+
+.flap {
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: 1s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* ✍️ LETTER */
+#letter {
+    display: none;
+    max-width: 700px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: left;
+    white-space: pre-line;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* 💬 FINAL */
+#final {
+    display: none;
+    font-size: 20px;
+    margin-top: 40px;
+    font-weight: 600;
+}
+
+/* 🎞️ VTR */
+#film {
+    display: none;
+    height: 100vh;
+    background: black;
+    overflow: hidden;
+    align-items: center;
+}
+
+.film-track {
+    display: flex;
+    width: max-content;
+    animation: scrollFilm 18s linear infinite;
+}
+
+.vtr-photo {
+    width: 220px;
+    height: 300px;
+    object-fit: cover;
+    margin: 0 10px;
+    border-radius: 8px;
+}
+
+@keyframes scrollFilm {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* 🌸 FLOWERS */
+.lily {
+    position: fixed;
+    top: -50px;
+    font-size: 22px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* BUTTON */
+button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* hide audio */
+audio { display:none; }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+<source src="your-music.mp3">
+</audio>
+
+<!-- ⌨️ TYPE SOUND -->
+<audio id="typeSound">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-typewriter-soft-click-1125.mp3">
+</audio>
+
+<!-- 💌 ENVELOPE -->
+<div id="envelopeScreen">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="base"></div>
+        <div class="flap"></div>
+    </div>
+</div>
+
+<!-- ✍️ LETTER -->
+<div id="letter"></div>
+
+<!-- 💬 FINAL -->
+<div id="final">
+I’ll be your <b>8 minutes forever</b> - Kisha 💛
+</div>
+
+<!-- 🎞️ VTR -->
+<div id="film">
+    <div class="film-track">
+        <img src="photo1.jpeg" class="vtr-photo">
+        <img src="photo2.jpeg" class="vtr-photo">
+        <img src="photo3.jpeg" class="vtr-photo">
+        <img src="photo4.jpeg" class="vtr-photo">
+        <img src="photo5.jpeg" class="vtr-photo">
+        <img src="photo6.jpeg" class="vtr-photo">
+        <img src="photo7.jpeg" class="vtr-photo">
+        <img src="photo8.jpeg" class="vtr-photo">
+        <img src="photo9.jpeg" class="vtr-photo">
+        <img src="photo10.jpeg" class="vtr-photo">
+        <img src="photo11.jpeg" class="vtr-photo">
+        <img src="photo12.jpeg" class="vtr-photo">
+        <img src="photo13.jpeg" class="vtr-photo">
+        <img src="photo14.jpeg" class="vtr-photo">
+        <img src="photo15.jpeg" class="vtr-photo">
+        <img src="photo16.jpeg" class="vtr-photo">
+        <img src="photo17.jpeg" class="vtr-photo">
+        <img src="photo18.jpeg" class="vtr-photo">
+        <img src="photo19.jpeg" class="vtr-photo">
+        <img src="photo20.jpeg" class="vtr-photo">
+        <img src="photo21.jpeg" class="vtr-photo">
+        <img src="photo22.jpeg" class="vtr-photo">
+        <img src="photo23.jpeg" class="vtr-photo">
+        <img src="photo24.jpeg" class="vtr-photo">
+        <img src="photo25.jpeg" class="vtr-photo">
+        <img src="photo26.jpeg" class="vtr-photo">
+
+        <!-- loop -->
+        <img src="photo1.jpeg" class="vtr-photo">
+        <img src="photo2.jpeg" class="vtr-photo">
+        <img src="photo3.jpeg" class="vtr-photo">
+    </div>
+</div>
+
+<script>
+
+const message = `Happy Birthday, Jessa 🎂
+
+I don’t even know how to fit everything I feel into a message, but I’ll try.
+
+I’ve seen you in so many versions of yourself. When you laughed so hard, you couldn’t breathe, when you cried and tried to act like you were fine, when you were in love and your whole world lit up because of it, and even when you were quietly picking yourself up again.
+
+I still remember the little moments most people wouldn’t notice how your action changes when you’re excited, how you try to act strong even when you’re overwhelmed, and how you always somehow show up for others even when you’re not okay yourself.
+
+We’ve gone through so many seasons together, and I don’t take that lightly. You’re not just my best friend you’re someone who’s been a constant in all my chaos too.
+
+And no matter where life takes us or how much things change, I will always be there for you and will always stand for you.
+
+I hope this year will be pure of happiness and breakthrough. I hope you get more peace, more laughter that makes you cry, and more love that doesn’t make you question your worth. Coz, you deserve all of it.
+
+I’m really glad I became your friend, not just friend but more like a sister from a different mother.
+
+I wuv you Jessaaaamaeeee! 🤍
+
+I will be your 8 minutes forever.
+
+- Kisha`;
+
+function openEnvelope() {
+    document.getElementById("envelopeScreen").style.display = "none";
+
+    // 🎵 safe music start
+    const music = document.getElementById("bgMusic");
+    music.volume = 0;
+
+    music.play().catch(()=>{});
+
+    let v = 0;
+    let fade = setInterval(() => {
+        if (v < 1) {
+            v += 0.05;
+            music.volume = v;
+        } else {
+            clearInterval(fade);
+        }
+    }, 100);
+
+    typeLetter();
+}
+
+/* ✍️ TYPE */
+function typeLetter() {
+    const el = document.getElementById("letter");
+    const sound = document.getElementById("typeSound");
+
+    el.style.display = "block";
+
+    let i = 0;
+
+    function type() {
+        if (i < message.length) {
+            el.innerHTML += message.charAt(i);
+
+            sound.currentTime = 0;
+            sound.play().catch(()=>{});
+
+            i++;
+            setTimeout(type, 40);
+        } else {
+            showFinal();
+        }
+    }
+
+    type();
+}
+
+/* 💬 FINAL → VTR */
+function showFinal() {
+    document.getElementById("final").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("final").style.display = "none";
+        document.getElementById("film").style.display = "flex";
+
+        for (let i = 0; i < 40; i++) {
+            let lily = document.createElement("div");
+            lily.className = "lily";
+            lily.innerHTML = "🌸";
+            lily.style.left = Math.random()*100 + "vw";
+            lily.style.animationDuration = (5+Math.random()*5)+"s";
+            document.body.appendChild(lily);
+        }
+    }, 3000);
+}
+
+</script>
+
+</body>
+</html>
